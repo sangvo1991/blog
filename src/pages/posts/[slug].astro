@@ -22,6 +22,12 @@ const commentsReady = siteConfig.comments.enabled && siteConfig.comments.repoId 
       <form id="unlock-form"><label class="sr-only" for="post-secret"><span class="lang-en">Post secret</span><span class="lang-vi">Mật khẩu bài viết</span></label><input id="post-secret" name="secret" type="password" autocomplete="off" required placeholder="Secret" /><button type="submit"><span class="lang-en">Unlock</span><span class="lang-vi">Mở khóa</span></button></form>
       <p id="unlock-status" role="status" aria-live="polite"></p>
     </div>}
+    {post.encryption !== 'none' && <div id="decrypt-loading" class="decrypt-loading" role="status" aria-live="polite" hidden>
+      <div class="decrypt-loading__card">
+        <span class="decrypt-loading__icon" aria-hidden="true">✦</span>
+        <span class="lang-en">Decrypting…</span><span class="lang-vi">Đang giải mã…</span>
+      </div>
+    </div>}
     <div class="post-content prose lang-en" data-post-lang="en" set:html={englishHtml} />
     <div class="post-content prose lang-vi" data-post-lang="vi" set:html={vietnameseHtml} />
   </article>

@@ -11,6 +11,38 @@
   cursor: wait;
 }
 
+.decrypt-loading[hidden] { display: none; }
+
+.decrypt-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: rgba(32, 54, 41, .28);
+  backdrop-filter: blur(4px);
+}
+
+.decrypt-loading__card {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  min-width: 190px;
+  padding: 25px 30px;
+  border: 1px solid #c9dfc7;
+  border-radius: 14px;
+  background: #f7faf4;
+  box-shadow: 0 12px 40px #20362933;
+  color: #346844;
+  font-weight: 700;
+}
+
+.decrypt-loading__icon {
+  font-size: 30px;
+  line-height: 1;
+  animation: decrypt-icon 200ms ease-in-out infinite;
+}
+
 @keyframes decrypt-pulse {
   0%, 100% { opacity: .55; transform: translateX(0); }
   50% { opacity: .9; transform: translateX(4px); }
@@ -21,7 +53,13 @@
   50% { opacity: .55; }
 }
 
+@keyframes decrypt-icon {
+  0%, 100% { opacity: .65; transform: scale(.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .encrypted-panel.is-decrypting .blurred-lines,
-  .encrypted-panel.is-decrypting .locked-label { animation: none; }
+  .encrypted-panel.is-decrypting .locked-label,
+  .decrypt-loading__icon { animation: none; }
 }

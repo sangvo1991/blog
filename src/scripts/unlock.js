@@ -3,6 +3,7 @@ import DOMPurify from 'dompurify';
 
 const form = document.querySelector('#unlock-form');
 const status = document.querySelector('#unlock-status');
+const loading = document.querySelector('#decrypt-loading');
 const panels = [...document.querySelectorAll('.encrypted-panel')];
 const ANIMATION_MS = 200;
 let unlocking = false;
@@ -33,6 +34,7 @@ async function unlock(secret) {
   if (!form || !status || unlocking) return;
   unlocking = true;
   form.querySelector('button').disabled = true;
+  if (loading) loading.hidden = false;
   panels.forEach((panel) => panel.classList.add('is-decrypting'));
   status.textContent = document.documentElement.lang === 'vi' ? 'Đang mở khóa…' : 'Unlocking…';
   try {
@@ -54,6 +56,7 @@ async function unlock(secret) {
   } catch {
     status.textContent = document.documentElement.lang === 'vi' ? 'Mật khẩu không đúng hoặc nội dung bị lỗi.' : 'Incorrect secret or damaged content.';
   } finally {
+    if (loading) loading.hidden = true;
     panels.forEach((panel) => panel.classList.remove('is-decrypting'));
     form.querySelector('button').disabled = false;
     unlocking = false;

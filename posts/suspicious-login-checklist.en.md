@@ -6,6 +6,7 @@ summary: A small investigation workflow, with a protected example showing how to
 tags:
 - cyber
 - security
+- test
 encryption: partial
 ---
 

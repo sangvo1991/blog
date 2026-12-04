@@ -25,10 +25,11 @@ async function decrypt(marker, secret) {
   ));
 }
 
-test('all posts have two language versions and the four requested tags', () => {
+test('all current posts have two language versions and the test tag', () => {
   const posts = getPosts();
   assert.equal(posts.length, 5);
-  assert.deepEqual(new Set(posts.flatMap((post) => post.tags)), new Set(['me', 'cyber', 'security', 'life', 'money', 'finance']));
+  assert.deepEqual(new Set(posts.flatMap((post) => post.tags)), new Set(['me', 'cyber', 'security', 'life', 'money', 'finance', 'test']));
+  for (const post of posts) assert.ok(post.tags.includes('test'));
   for (const post of posts) assert.ok(post.en.title && post.vi.title && post.en.summary && post.vi.summary);
 });
 

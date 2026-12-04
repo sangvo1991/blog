@@ -5,6 +5,7 @@ summary: Quy trình điều tra ngắn, kèm ví dụ được bảo vệ về c
 tags:
 - cyber
 - security
+- test
 encryption: partial
 ---
 

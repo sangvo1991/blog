@@ -2,7 +2,7 @@
 title: Nghỉ một chút cùng Mary on a Cross
 date: 2026-12-04
 summary: Một khoảng dừng ngắn với âm nhạc, để nhắc mình chú ý trọn vẹn vào một bài hát.
-tags: [life]
+tags: [life, test]
 encryption: none
 ---
 

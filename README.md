@@ -41,7 +41,7 @@ My notes continue below.
 
 Videos also work inside an encrypted section after the reader unlocks it. The player uses YouTube's standard embed, which can use YouTube cookies. A signed-in YouTube Premium account may be recognized when the browser allows third-party cookies. The **Watch on YouTube** link opens the video directly if the embed does not recognize the account.
 
-Set menu labels, their matching tags, and `homeCategoryId` in `src/site-config.mjs`. The home page opens the configured category; **All posts** is the last menu item at `/blog/all/`. A menu section includes posts with **any** of its tags. Individual tags also have their own pages. Every post needs English and Vietnamese text; the language switch stays on the same post and uses `?lang=vi` for shareable Vietnamese links.
+Set menu labels, their matching tags, and `homeCategoryId` in `src/site-config.mjs`. The home page opens the configured category; **All posts** is the last menu item at `/blog/all/`. A menu section includes posts with **any** of its tags. Individual visible tags also have their own pages. Posts tagged `test` appear at `/blog/test/`; that Test tab appears only on that page, and the `test` tag has no visible tag link. Every post needs English and Vietnamese text; the language switch stays on the same post and uses `?lang=vi` for shareable Vietnamese links.
 
 ## Publish encrypted posts
 

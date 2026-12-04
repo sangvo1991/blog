@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts.mjs';
+const posts = getPosts().filter((post) => post.tags.includes('test'));
+---
+<BaseLayout activeNav="test" title="Test" titleVi="Thử nghiệm">
+  <div class="page-heading"><p class="eyebrow"><span class="lang-en">Browse the journal</span><span class="lang-vi">Khám phá trang ghi chép</span></p><h1><span class="lang-en">Test</span><span class="lang-vi">Thử nghiệm</span></h1></div>
+  <PostList posts={posts} />
+</BaseLayout>

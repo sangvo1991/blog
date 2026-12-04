@@ -15,7 +15,7 @@ const commentsReady = siteConfig.comments.enabled && siteConfig.comments.repoId 
       <p class="eyebrow"><time datetime={post.date}>{post.date}</time>{post.encryption !== 'none' && <span class="lock-chip">◇ <span class="lang-en">Protected</span><span class="lang-vi">Bảo vệ</span></span>}</p>
       <h1><span class="lang-en">{post.en.title}</span><span class="lang-vi">{post.vi.title}</span></h1>
       <p class="post-deck"><span class="lang-en">{post.en.summary}</span><span class="lang-vi">{post.vi.summary}</span></p>
-      <div class="tags">{post.tags.map((tag: string) => <a data-preserve-lang href={baseUrl(`tag/${tag}/`)}>#{tag}</a>)}</div>
+      <div class="tags">{post.tags.filter((tag: string) => tag !== 'test').map((tag: string) => <a data-preserve-lang href={baseUrl(`tag/${tag}/`)}>#{tag}</a>)}</div>
     </header>
     {post.encryption !== 'none' && <div class="unlock-box">
       <div><strong><span class="lang-en">Have the secret?</span><span class="lang-vi">Bạn có mật khẩu?</span></strong><p><span class="lang-en">Enter it to read the protected part of this post.</span><span class="lang-vi">Nhập mật khẩu để đọc phần được bảo vệ.</span></p></div>

@@ -5,7 +5,7 @@ import { getPosts } from '../../lib/posts.mjs';
 import { siteConfig } from '../../site-config.mjs';
 export function getStaticPaths() { return siteConfig.nav.map((item) => ({ params: { id: item.id }, props: { item } })); }
 const { item } = Astro.props;
-const posts = getPosts().filter((post) => !post.tags.includes('test') && post.tags.some((tag: string) => item.tags.includes(tag)));
+const posts = getPosts().filter((post) => (item.id === 'test' || !post.tags.includes('test')) && post.tags.some((tag: string) => item.tags.includes(tag)));
 ---
 <BaseLayout title={item.label.en} titleVi={item.label.vi} activeNav={item.id}>
   <div class="page-heading"><p class="eyebrow"><span class="lang-en">Category</span><span class="lang-vi">Chủ đề</span></p><h1><span class="lang-en">{item.label.en}</span><span class="lang-vi">{item.label.vi}</span></h1></div>

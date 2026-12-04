@@ -12,6 +12,7 @@ export const siteConfig = {
     { id: 'daily-life', label: { en: 'Daily Life', vi: 'Đời sống' }, tags: ['life'] },
     { id: 'finance', label: { en: 'Finance', vi: 'Tài chính' }, tags: ['money', 'finance'] },
     { id: 'learning', label: { en: 'Learning', vi: 'Học tập' }, tags: ['learning'] },
+    { id: 'test', label: { en: 'Test', vi: 'Thử nghiệm' }, tags: ['test'], hidden: true },
   ],
   comments: {
     enabled: true,

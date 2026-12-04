@@ -42,9 +42,8 @@ const pageDescriptionVi = descriptionVi || siteConfig.description.vi;
         </div>
         <p class="site-description"><span class="lang-en">{siteConfig.description.en}</span><span class="lang-vi">{siteConfig.description.vi}</span></p>
         <nav class="main-nav" aria-label="Main navigation">
-          {siteConfig.nav.map((item) => <a data-preserve-lang href={item.id === siteConfig.homeCategoryId ? baseUrl() : baseUrl(`category/${item.id}/`)} aria-current={activeNav === item.id ? 'page' : undefined}><span class="lang-en">{item.label.en}</span><span class="lang-vi">{item.label.vi}</span></a>)}
+          {siteConfig.nav.filter((item) => !item.hidden || activeNav === item.id).map((item) => <a data-preserve-lang href={item.id === siteConfig.homeCategoryId ? baseUrl() : baseUrl(`category/${item.id}/`)} aria-current={activeNav === item.id ? 'page' : undefined}><span class="lang-en">{item.label.en}</span><span class="lang-vi">{item.label.vi}</span></a>)}
           <a data-preserve-lang href={baseUrl('all/')} aria-current={activeNav === 'all' ? 'page' : undefined}><span class="lang-en">All posts</span><span class="lang-vi">Tất cả bài viết</span></a>
-          {activeNav === 'test' && <a data-preserve-lang href={baseUrl('test/')} aria-current="page"><span class="lang-en">Test</span><span class="lang-vi">Thử nghiệm</span></a>}
         </nav>
       </header>
       <main><slot /></main>

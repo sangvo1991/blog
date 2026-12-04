@@ -2,6 +2,7 @@
 import { siteConfig } from '../site-config.mjs';
 import { baseUrl } from '../lib/posts.mjs';
 import '../styles/global.css';
+import '../styles/unlock.css';
 const { title, titleVi, description, descriptionVi } = Astro.props;
 const pageTitle = title ? `${title} · ${siteConfig.title.en}` : siteConfig.title.en;
 const pageTitleVi = titleVi ? `${titleVi} · ${siteConfig.title.vi}` : siteConfig.title.vi;

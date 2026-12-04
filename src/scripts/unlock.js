@@ -4,6 +4,8 @@ import DOMPurify from 'dompurify';
 const form = document.querySelector('#unlock-form');
 const status = document.querySelector('#unlock-status');
 const panels = [...document.querySelectorAll('.encrypted-panel')];
+const ANIMATION_MS = 200;
+let unlocking = false;
 
 function bytesFromBase64(value) {
   const binary = atob(value.replace(/-/g, '+').replace(/_/g, '/'));
@@ -28,9 +30,18 @@ async function decryptPanel(payloadText, secret) {
 }
 
 async function unlock(secret) {
+  if (!form || !status || unlocking) return;
+  unlocking = true;
+  form.querySelector('button').disabled = true;
+  panels.forEach((panel) => panel.classList.add('is-decrypting'));
   status.textContent = document.documentElement.lang === 'vi' ? 'Đang mở khóa…' : 'Unlocking…';
   try {
-    const markdown = await Promise.all(panels.map((panel) => decryptPanel(panel.dataset.payload, secret)));
+    const [result] = await Promise.allSettled([
+      Promise.all(panels.map((panel) => decryptPanel(panel.dataset.payload, secret))),
+      new Promise((resolve) => setTimeout(resolve, ANIMATION_MS)),
+    ]);
+    if (result.status === 'rejected') throw result.reason;
+    const markdown = result.value;
     for (let index = 0; index < panels.length; index++) {
       const panel = panels[index];
       const content = panel.querySelector('.decrypted-content');
@@ -42,6 +53,10 @@ async function unlock(secret) {
     form.querySelector('input').value = '';
   } catch {
     status.textContent = document.documentElement.lang === 'vi' ? 'Mật khẩu không đúng hoặc nội dung bị lỗi.' : 'Incorrect secret or damaged content.';
+  } finally {
+    panels.forEach((panel) => panel.classList.remove('is-decrypting'));
+    form.querySelector('button').disabled = false;
+    unlocking = false;
   }
 }
 

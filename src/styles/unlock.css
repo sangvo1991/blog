@@ -1,0 +1,27 @@
+.encrypted-panel.is-decrypting .blurred-lines {
+  animation: decrypt-pulse 200ms ease-in-out infinite;
+}
+
+.encrypted-panel.is-decrypting .locked-label {
+  animation: decrypt-label 200ms ease-in-out infinite;
+}
+
+.unlock-box button:disabled {
+  opacity: .7;
+  cursor: wait;
+}
+
+@keyframes decrypt-pulse {
+  0%, 100% { opacity: .55; transform: translateX(0); }
+  50% { opacity: .9; transform: translateX(4px); }
+}
+
+@keyframes decrypt-label {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .encrypted-panel.is-decrypting .blurred-lines,
+  .encrypted-panel.is-decrypting .locked-label { animation: none; }
+}

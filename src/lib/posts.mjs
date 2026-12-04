@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
-import { marked } from 'marked';
 import sanitizeHtml from 'sanitize-html';
+import { expandYouTubeEmbeds, renderMarkdownSource } from './youtube.mjs';
 
 const contentDir = path.resolve(process.cwd(), 'posts');
 const filenamePattern = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.(en|vi)\.md$/;
@@ -54,7 +54,7 @@ export function getPosts() {
 }
 
 export function renderMarkdown(body) {
-  const raw = String(marked.parse(body, { gfm: true }));
+  const raw = renderMarkdownSource(body);
   const clean = sanitizeHtml(raw, {
     allowedTags: [...sanitizeHtml.defaults.allowedTags, 'img'],
     allowedAttributes: {
@@ -63,7 +63,7 @@ export function renderMarkdown(body) {
       img: ['src', 'alt', 'title', 'width', 'height'],
     },
   });
-  return clean.replace(encryptedPattern, (_, payload) =>
+  return expandYouTubeEmbeds(clean).replace(encryptedPattern, (_, payload) =>
     `<div class="encrypted-panel" data-payload="${payload}"><div class="blurred-lines" aria-hidden="true"><span></span><span></span><span></span></div><p class="locked-label"><span class="lang-en">Protected content</span><span class="lang-vi">Nội dung được bảo vệ</span></p><div class="decrypted-content prose" hidden></div></div>`
   );
 }

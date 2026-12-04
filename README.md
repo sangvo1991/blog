@@ -29,6 +29,18 @@ encryption: none
 Write the Markdown body here.
 ```
 
+To embed a YouTube video, put its full HTTPS URL in its own paragraph, with a blank line before and after it. Standard `youtube.com/watch`, `youtu.be`, and YouTube Shorts links work. A YouTube link inside a sentence stays a link. For example, replace `VIDEO_ID` with the video's 11-character ID:
+
+```md
+Here is the recording:
+
+https://www.youtube.com/watch?v=VIDEO_ID
+
+My notes continue below.
+```
+
+Videos also work inside an encrypted section after the reader unlocks it. The player uses `youtube-nocookie.com`; watching still connects the reader to YouTube.
+
 Set menu labels, their matching tags, and `homeCategoryId` in `src/site-config.mjs`. The home page opens the configured category; **All posts** is the last menu item at `/blog/all/`. A menu section includes posts with **any** of its tags. Individual tags also have their own pages. Every post needs English and Vietnamese text; the language switch stays on the same post and uses `?lang=vi` for shareable Vietnamese links.
 
 ## Publish encrypted posts

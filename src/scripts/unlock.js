@@ -1,5 +1,5 @@
-import { marked } from 'marked';
 import DOMPurify from 'dompurify';
+import { expandYouTubeEmbeds, renderMarkdownSource } from '../lib/youtube.mjs';
 
 const form = document.querySelector('#unlock-form');
 const status = document.querySelector('#unlock-status');
@@ -47,7 +47,7 @@ async function unlock(secret) {
     for (let index = 0; index < panels.length; index++) {
       const panel = panels[index];
       const content = panel.querySelector('.decrypted-content');
-      content.innerHTML = DOMPurify.sanitize(marked.parse(markdown[index]));
+      content.innerHTML = expandYouTubeEmbeds(DOMPurify.sanitize(renderMarkdownSource(markdown[index])));
       content.hidden = false;
       panel.classList.add('is-unlocked');
     }

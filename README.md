@@ -59,7 +59,7 @@ The demo keys are `demo-cyber-2026` for the partly protected cyber post and `dem
 
 ## Comments and deployment
 
-1. GitHub Discussions and the **General** category are already enabled. Install the [Giscus GitHub app](https://github.com/apps/giscus) for `sangvo1991/blog`, then set `comments.enabled` to `true` in `src/site-config.mjs`. The repository and category IDs are already configured. Post comments use the URL path, so both languages share one discussion.
+1. GitHub Discussions, the **General** category, and the [Giscus GitHub app](https://github.com/apps/giscus) are configured. Post comments use the URL path, so both languages share one discussion. Readers sign in with GitHub to comment.
 2. GitHub Pages is already set to **GitHub Actions**. Push `main`; the workflow publishes `dist/` to GitHub Pages.
 
 The site uses no server. Encryption and decryption happen locally in Python and the reader's browser using AES-256-GCM with PBKDF2-SHA256. Public titles, dates, tags, and summaries remain readable. Giscus requires a GitHub account to comment.

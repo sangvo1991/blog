@@ -11,9 +11,8 @@ export const siteConfig = {
     { id: 'daily-life', label: { en: 'Daily Life', vi: 'Đời sống' }, tags: ['life'] },
     { id: 'finance', label: { en: 'Finance', vi: 'Tài chính' }, tags: ['money', 'finance'] },
   ],
-  // Enable this after the Giscus GitHub app is installed for this repository.
   comments: {
-    enabled: false,
+    enabled: true,
     repo: 'sangvo1991/blog',
     repoId: 'R_kgDOWGn8ig',
     category: 'General',

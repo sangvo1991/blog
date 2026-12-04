@@ -2,7 +2,7 @@
 title: Xin chào, chào mừng đến với trang ghi chép này
 date: 2026-12-01
 summary: Lý do tôi tạo không gian nhỏ này và những điều tôi muốn viết.
-tags: [me, test]
+tags: [test]
 encryption: none
 ---
 

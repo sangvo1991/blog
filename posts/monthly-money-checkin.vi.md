@@ -2,7 +2,7 @@
 title: Nhìn lại tiền bạc mỗi tháng một cách nhẹ nhàng
 date: 2026-11-28
 summary: Một cách đơn giản để xem lại chi tiêu mà không phán xét từng khoản mua.
-tags: [money, finance, test]
+tags: [test]
 encryption: none
 ---
 

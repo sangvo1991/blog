@@ -11,6 +11,7 @@ export const siteConfig = {
     { id: 'cybersecurity', label: { en: 'CyberSecurity', vi: 'An ninh mạng' }, tags: ['cyber', 'security'] },
     { id: 'daily-life', label: { en: 'Daily Life', vi: 'Đời sống' }, tags: ['life'] },
     { id: 'finance', label: { en: 'Finance', vi: 'Tài chính' }, tags: ['money', 'finance'] },
+    { id: 'learning', label: { en: 'Learning', vi: 'Học tập' }, tags: ['learning'] },
   ],
   comments: {
     enabled: true,

@@ -2,7 +2,7 @@
 title: Hello, and welcome to this journal
 date: 2026-12-01
 summary: Why this small space exists and what I hope to write here.
-tags: [me, test]
+tags: [test]
 encryption: none
 ---
 

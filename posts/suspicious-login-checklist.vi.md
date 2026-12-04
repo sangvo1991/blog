@@ -2,10 +2,7 @@
 title: Danh sách kiểm tra khi thấy một lần đăng nhập đáng ngờ
 date: 2026-11-30
 summary: Quy trình điều tra ngắn, kèm ví dụ được bảo vệ về cách ghi lại bằng chứng.
-tags:
-- cyber
-- security
-- test
+tags: [test]
 encryption: partial
 ---
 

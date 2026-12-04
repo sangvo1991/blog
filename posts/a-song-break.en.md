@@ -2,7 +2,7 @@
 title: A song break with Mary on a Cross
 date: 2026-12-04
 summary: A short pause with music, and a reminder to give a song our full attention.
-tags: [life, test]
+tags: [test]
 encryption: none
 ---
 

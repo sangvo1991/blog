@@ -2,7 +2,7 @@
 title: A gentle monthly money check-in
 date: 2026-11-28
 summary: A simple way to review spending without turning every purchase into a judgment.
-tags: [money, finance, test]
+tags: [test]
 encryption: none
 ---
 

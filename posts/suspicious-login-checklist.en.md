@@ -3,10 +3,7 @@ title: A practical checklist for a suspicious login
 date: 2026-11-30
 summary: A small investigation workflow, with a protected example showing how to record
   evidence.
-tags:
-- cyber
-- security
-- test
+tags: [test]
 encryption: partial
 ---
 

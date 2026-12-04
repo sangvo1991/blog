@@ -1,3 +1,7 @@
+html[data-url-secret='true'] .unlock-box {
+  display: none;
+}
+
 .encrypted-panel.is-decrypting .blurred-lines {
   animation: decrypt-pulse 200ms ease-in-out infinite;
 }

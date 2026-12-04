@@ -19,6 +19,7 @@ const pageDescriptionVi = descriptionVi || siteConfig.description.vi;
       (() => {
         const url = new URL(location.href);
         window.__initialSecret = url.searchParams.get('secret');
+        document.documentElement.dataset.urlSecret = window.__initialSecret ? 'true' : 'false';
         if (window.__initialSecret !== null) {
           url.searchParams.delete('secret');
           history.replaceState(null, '', url.pathname + url.search + url.hash);

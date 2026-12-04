@@ -54,6 +54,7 @@ async function unlock(secret) {
     status.textContent = document.documentElement.lang === 'vi' ? 'Đã mở khóa.' : 'Unlocked.';
     form.querySelector('input').value = '';
   } catch {
+    document.documentElement.dataset.urlSecret = 'false';
     status.textContent = document.documentElement.lang === 'vi' ? 'Mật khẩu không đúng hoặc nội dung bị lỗi.' : 'Incorrect secret or damaged content.';
   } finally {
     if (loading) loading.hidden = true;

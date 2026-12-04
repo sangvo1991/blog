@@ -13,6 +13,8 @@ test('standalone YouTube URLs become responsive privacy-enhanced players', () =>
   ]) {
     const html = renderMarkdown(`Before.\n\n${url}\n\nAfter.`);
     assert.match(html, new RegExp(`class="video-embed"[^]*youtube-nocookie\\.com/embed/${id}`));
+    assert.match(html, /referrerpolicy="origin"/);
+    assert.match(html, new RegExp(`href="https://www\\.youtube\\.com/watch\\?v=${id}"`));
     assert.equal((html.match(/<iframe /g) || []).length, 1);
   }
 });

@@ -1,1 +1,65 @@
-# blog
+# Sang's Journal
+
+A bilingual, Markdown-based blog for GitHub Pages at `https://sangvo1991.github.io/blog/`.
+
+## Run locally
+
+Requires Node.js 22+ and Python 3.12+.
+
+```sh
+npm ci
+npm run dev
+```
+
+Run `npm run check`, `npm test`, and `npm run build` before publishing. The GitHub Actions workflow builds the site whenever `main` changes.
+
+## Write posts
+
+Create two files in `posts/`, for example `my-note.en.md` and `my-note.vi.md`. Both need the same date, tags, and encryption mode. The filename is the URL slug.
+
+```md
+---
+title: A short title
+date: 2026-12-04
+summary: A public one-sentence preview.
+tags: [cyber, security]
+encryption: none
+---
+
+Write the Markdown body here.
+```
+
+Set menu labels and their matching tags in `src/site-config.mjs`. A menu section includes posts with **any** of its tags. Individual tags also have their own pages. Every post needs English and Vietnamese text; the language switch stays on the same post and uses `?lang=vi` for shareable Vietnamese links.
+
+## Publish encrypted posts
+
+Keep readable protected drafts in `private-drafts/`, which is Git ignored. Back them up somewhere private: the repository contains only the encrypted copy. Install the Python dependencies once:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+Use the same paired filenames and frontmatter as a public post, but set `encryption: full` or `encryption: partial`. A full post encrypts its entire Markdown body. For a partial post, wrap each protected Markdown block like this:
+
+```md
+Public introduction.
+
+[encrypted]
+## Private section
+Protected Markdown goes here.
+[/encrypted]
+
+Public conclusion.
+```
+
+Run `.venv/bin/python scripts/encrypt_posts.py my-note` in a terminal. The script prompts once for that post's secret and writes paired ciphertext files to `posts/`. Do not copy private text into public metadata, images, Git history, or comments. Use a different secret for each post. To update a protected post, edit its private drafts and rerun the script. If you lose the drafts, the only recovery is decrypting the published copy with its secret.
+
+The demo keys are `demo-cyber-2026` for the partly protected cyber post and `demo-life-2026` for the fully protected life post. These are **examples**, not secrets to reuse for private writing. Readers can enter a key on the post or open a link such as `/blog/posts/a-quieter-morning/?secret=demo-life-2026`. The page removes the parameter immediately, but the initial URL can still appear in browser history or server logs; share keys separately for genuinely private content.
+
+## Comments and deployment
+
+1. GitHub Discussions and the **General** category are already enabled. Install the [Giscus GitHub app](https://github.com/apps/giscus) for `sangvo1991/blog`, then set `comments.enabled` to `true` in `src/site-config.mjs`. The repository and category IDs are already configured. Post comments use the URL path, so both languages share one discussion.
+2. GitHub Pages is already set to **GitHub Actions**. Push `main`; the workflow publishes `dist/` to GitHub Pages.
+
+The site uses no server. Encryption and decryption happen locally in Python and the reader's browser using AES-256-GCM with PBKDF2-SHA256. Public titles, dates, tags, and summaries remain readable. Giscus requires a GitHub account to comment.

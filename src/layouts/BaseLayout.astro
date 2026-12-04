@@ -1,0 +1,51 @@
+---
+import { siteConfig } from '../site-config.mjs';
+import { baseUrl } from '../lib/posts.mjs';
+import '../styles/global.css';
+const { title, titleVi, description, descriptionVi } = Astro.props;
+const pageTitle = title ? `${title} · ${siteConfig.title.en}` : siteConfig.title.en;
+const pageTitleVi = titleVi ? `${titleVi} · ${siteConfig.title.vi}` : siteConfig.title.vi;
+const pageDescription = description || siteConfig.description.en;
+const pageDescriptionVi = descriptionVi || siteConfig.description.vi;
+---
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en={pageTitle} data-title-vi={pageTitleVi} data-description-en={pageDescription} data-description-vi={pageDescriptionVi}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <script is:inline>
+      (() => {
+        const url = new URL(location.href);
+        window.__initialSecret = url.searchParams.get('secret');
+        if (window.__initialSecret !== null) {
+          url.searchParams.delete('secret');
+          history.replaceState(null, '', url.pathname + url.search + url.hash);
+        }
+        document.documentElement.dataset.lang = url.searchParams.get('lang') === 'vi' ? 'vi' : 'en';
+        document.documentElement.lang = document.documentElement.dataset.lang;
+      })();
+    </script>
+    <meta name="description" content={pageDescription} />
+    <meta name="theme-color" content="#e7f1e6" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="header-top">
+          <a class="site-logo" data-preserve-lang href={baseUrl()}><span class="leaf" aria-hidden="true">✦</span><span class="lang-en">{siteConfig.title.en}</span><span class="lang-vi">{siteConfig.title.vi}</span></a>
+          <div class="language-switch" role="group" aria-label="Language"><button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="vi" aria-pressed="false">VI</button></div>
+        </div>
+        <p class="site-description"><span class="lang-en">{siteConfig.description.en}</span><span class="lang-vi">{siteConfig.description.vi}</span></p>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a data-preserve-lang href={baseUrl()}><span class="lang-en">All posts</span><span class="lang-vi">Tất cả</span></a>
+          {siteConfig.nav.map((item) => <a data-preserve-lang href={baseUrl(`category/${item.id}/`)}><span class="lang-en">{item.label.en}</span><span class="lang-vi">{item.label.vi}</span></a>)}
+        </nav>
+      </header>
+      <main><slot /></main>
+      <footer class="site-footer">© {new Date().getFullYear()} {siteConfig.author} <span aria-hidden="true">·</span> <span class="lang-en">Made for slow reading.</span><span class="lang-vi">Một nơi để đọc chậm.</span></footer>
+    </div>
+    <script>import '../scripts/site.js';</script>
+  </body>
+</html>

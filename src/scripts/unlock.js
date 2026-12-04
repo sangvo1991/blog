@@ -1,0 +1,55 @@
+import { marked } from 'marked';
+import DOMPurify from 'dompurify';
+
+const form = document.querySelector('#unlock-form');
+const status = document.querySelector('#unlock-status');
+const panels = [...document.querySelectorAll('.encrypted-panel')];
+
+function bytesFromBase64(value) {
+  const binary = atob(value.replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from(binary, (char) => char.charCodeAt(0));
+}
+
+async function decryptPanel(payloadText, secret) {
+  const payload = JSON.parse(new TextDecoder().decode(bytesFromBase64(payloadText)));
+  if (payload.v !== 1 || payload.alg !== 'AES-GCM' || payload.kdf !== 'PBKDF2-SHA256' || payload.iter !== 200000) {
+    throw new Error('Unsupported encrypted content');
+  }
+  const secretKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: bytesFromBase64(payload.salt), iterations: payload.iter, hash: 'SHA-256' },
+    secretKey,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['decrypt']
+  );
+  const plaintext = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytesFromBase64(payload.nonce) }, key, bytesFromBase64(payload.ciphertext));
+  return new TextDecoder().decode(plaintext);
+}
+
+async function unlock(secret) {
+  status.textContent = document.documentElement.lang === 'vi' ? 'Đang mở khóa…' : 'Unlocking…';
+  try {
+    const markdown = await Promise.all(panels.map((panel) => decryptPanel(panel.dataset.payload, secret)));
+    for (let index = 0; index < panels.length; index++) {
+      const panel = panels[index];
+      const content = panel.querySelector('.decrypted-content');
+      content.innerHTML = DOMPurify.sanitize(marked.parse(markdown[index]));
+      content.hidden = false;
+      panel.classList.add('is-unlocked');
+    }
+    status.textContent = document.documentElement.lang === 'vi' ? 'Đã mở khóa.' : 'Unlocked.';
+    form.querySelector('input').value = '';
+  } catch {
+    status.textContent = document.documentElement.lang === 'vi' ? 'Mật khẩu không đúng hoặc nội dung bị lỗi.' : 'Incorrect secret or damaged content.';
+  }
+}
+
+form?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  unlock(new FormData(form).get('secret'));
+});
+
+const initialSecret = window.__initialSecret;
+window.__initialSecret = null;
+if (initialSecret) unlock(initialSecret);

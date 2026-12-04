@@ -7,6 +7,7 @@ const { post } = Astro.props;
 const englishHtml = renderMarkdown(post.en.body);
 const vietnameseHtml = renderMarkdown(post.vi.body);
 const commentsReady = siteConfig.comments.enabled && siteConfig.comments.repoId && siteConfig.comments.categoryId;
+const reactionsApiUrl = import.meta.env.PUBLIC_REACTIONS_API_URL?.replace(/\/$/, '') || '';
 ---
 <BaseLayout title={post.en.title} titleVi={post.vi.title} description={post.en.summary} descriptionVi={post.vi.summary}>
   <article class="post-page">
@@ -31,10 +32,20 @@ const commentsReady = siteConfig.comments.enabled && siteConfig.comments.repoId 
     <div class="post-content prose lang-en" data-post-lang="en" set:html={englishHtml} />
     <div class="post-content prose lang-vi" data-post-lang="vi" set:html={vietnameseHtml} />
   </article>
+  {reactionsApiUrl && <section class="reactions" data-post-slug={post.slug} data-api-url={reactionsApiUrl} aria-labelledby="reaction-heading">
+    <h2 id="reaction-heading"><span class="lang-en">Your reaction</span><span class="lang-vi">Cảm nhận của bạn</span></h2>
+    <div class="reaction-options" role="group" aria-labelledby="reaction-heading">
+      <button type="button" data-reaction="like" aria-pressed="false"><span aria-hidden="true">👍</span> <span class="lang-en">Like</span><span class="lang-vi">Thích</span> <span class="reaction-count" data-count="like">…</span></button>
+      <button type="button" data-reaction="love" aria-pressed="false"><span aria-hidden="true">❤️</span> <span class="lang-en">Love</span><span class="lang-vi">Yêu thích</span> <span class="reaction-count" data-count="love">…</span></button>
+      <button type="button" data-reaction="insightful" aria-pressed="false"><span aria-hidden="true">💡</span> <span class="lang-en">Insightful</span><span class="lang-vi">Hữu ích</span> <span class="reaction-count" data-count="insightful">…</span></button>
+    </div>
+    <p class="reaction-note" role="status" aria-live="polite"><span class="lang-en">Choose one reaction for this post.</span><span class="lang-vi">Chọn một cảm nhận cho bài viết này.</span></p>
+  </section>}
   <section class="comments" aria-label="Comments">
     <h2><span class="lang-en">Conversation</span><span class="lang-vi">Bình luận</span></h2>
-    {commentsReady ? <div id="giscus-container" data-repo={siteConfig.comments.repo} data-repo-id={siteConfig.comments.repoId} data-category={siteConfig.comments.category} data-category-id={siteConfig.comments.categoryId}></div> : <p class="comments-note"><span class="lang-en">Comments will open after GitHub Discussions is connected.</span><span class="lang-vi">Bình luận sẽ mở sau khi kết nối GitHub Discussions.</span></p>}
+    {commentsReady ? <div id="giscus-container" data-repo={siteConfig.comments.repo} data-repo-id={siteConfig.comments.repoId} data-category={siteConfig.comments.category} data-category-id={siteConfig.comments.categoryId} data-guest-reactions={Boolean(reactionsApiUrl)}></div> : <p class="comments-note"><span class="lang-en">Comments will open after GitHub Discussions is connected.</span><span class="lang-vi">Bình luận sẽ mở sau khi kết nối GitHub Discussions.</span></p>}
   </section>
   {post.encryption !== 'none' && <script>import '../../scripts/unlock.js';</script>}
+  <script>import '../../scripts/reactions.js';</script>
   {commentsReady && <script>import '../../scripts/comments.js';</script>}
 </BaseLayout>

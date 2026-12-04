@@ -10,7 +10,7 @@ if (container) {
   script.dataset.categoryId = container.dataset.categoryId;
   script.dataset.mapping = 'pathname';
   script.dataset.strict = '1';
-  script.dataset.reactionsEnabled = '1';
+  script.dataset.reactionsEnabled = container.dataset.guestReactions === 'true' ? '0' : '1';
   script.dataset.emitMetadata = '0';
   script.dataset.inputPosition = 'top';
   script.dataset.theme = 'light';

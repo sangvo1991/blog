@@ -74,4 +74,6 @@ The demo keys are `demo-cyber-2026` for the partly protected cyber post and `dem
 1. GitHub Discussions, the **General** category, and the [Giscus GitHub app](https://github.com/apps/giscus) are configured. Post comments use the URL path, so both languages share one discussion. Readers sign in with GitHub to comment.
 2. GitHub Pages is already set to **GitHub Actions**. Push `main`; the workflow publishes `dist/` to GitHub Pages.
 
-The site uses no server. Encryption and decryption happen locally in Python and the reader's browser using AES-256-GCM with PBKDF2-SHA256. Public titles, dates, tags, and summaries remain readable. Giscus requires a GitHub account to comment.
+Shared guest reactions use a small Cloudflare Worker and D1 database; see [the setup guide](reactions-api/README.md). Until its URL is configured, the site keeps Giscus reactions, which require GitHub sign-in. Once configured, guests can choose one reaction per post and see counts shared across readers. A browser identifier is kept in `localStorage`, or `sessionStorage` when necessary; the Worker stores one vote per identifier and limits new votes from the same network. Clearing storage or changing networks can bypass guest limits, so they are abuse controls rather than proof of identity. Comments still require GitHub sign-in.
+
+Encryption and decryption happen locally in Python and the reader's browser using AES-256-GCM with PBKDF2-SHA256. Public titles, dates, tags, and summaries remain readable.

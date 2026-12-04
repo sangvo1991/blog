@@ -1,0 +1,56 @@
+.reactions {
+  max-width: 740px;
+  margin: 40px auto 0;
+  padding: 20px 0;
+  border-top: 1px solid #d4e2d2;
+}
+
+.reactions h2 {
+  margin: 0 0 14px;
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.reaction-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reaction-options button {
+  padding: 9px 13px;
+  border: 1px solid #c8dac5;
+  border-radius: 100px;
+  background: #f8fcf7;
+  color: #406348;
+  cursor: pointer;
+}
+
+.reaction-options button[aria-pressed='true'] {
+  border-color: #4d7a53;
+  background: #d9ead6;
+  color: #285533;
+  font-weight: 700;
+}
+
+.reaction-options button:focus-visible {
+  outline: 2px solid #285533;
+  outline-offset: 2px;
+}
+
+.reaction-options button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.reaction-count {
+  margin-left: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.reaction-note {
+  margin: 12px 0 0;
+  color: #64796a;
+  font-size: 13px;
+}

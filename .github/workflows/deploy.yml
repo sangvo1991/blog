@@ -32,6 +32,8 @@ jobs:
       - run: npm test
       - run: python -m unittest discover -s tests
       - run: npm run build
+        env:
+          PUBLIC_REACTIONS_API_URL: ${{ vars.REACTIONS_API_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

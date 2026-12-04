@@ -27,7 +27,7 @@ async function decrypt(marker, secret) {
 
 test('all posts have two language versions and the four requested tags', () => {
   const posts = getPosts();
-  assert.equal(posts.length, 4);
+  assert.equal(posts.length, 5);
   assert.deepEqual(new Set(posts.flatMap((post) => post.tags)), new Set(['me', 'cyber', 'security', 'life', 'money', 'finance']));
   for (const post of posts) assert.ok(post.en.title && post.vi.title && post.en.summary && post.vi.summary);
 });

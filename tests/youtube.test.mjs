@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { renderMarkdown } from '../src/lib/posts.mjs';
+import { getPosts, renderMarkdown } from '../src/lib/posts.mjs';
 import { expandYouTubeEmbeds, renderMarkdownSource } from '../src/lib/youtube.mjs';
 
 const id = 'dQw4w9WgXcQ';
@@ -26,4 +26,12 @@ test('inline links, code, and non-YouTube hosts never become players', () => {
 test('the shared Markdown renderer also expands videos after decryption', () => {
   const html = expandYouTubeEmbeds(renderMarkdownSource(`https://youtu.be/${id}`));
   assert.match(html, new RegExp(`youtube-nocookie\\.com/embed/${id}`));
+});
+
+test('the public bilingual sample post embeds the requested video', () => {
+  const post = getPosts().find((entry) => entry.slug === 'a-song-break');
+  assert.equal(post.encryption, 'none');
+  for (const lang of ['en', 'vi']) {
+    assert.match(renderMarkdown(post[lang].body), /youtube-nocookie\.com\/embed\/8JMMjCyyznI/);
+  }
 });

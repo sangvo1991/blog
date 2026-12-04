@@ -29,7 +29,7 @@ encryption: none
 Write the Markdown body here.
 ```
 
-Set menu labels and their matching tags in `src/site-config.mjs`. A menu section includes posts with **any** of its tags. Individual tags also have their own pages. Every post needs English and Vietnamese text; the language switch stays on the same post and uses `?lang=vi` for shareable Vietnamese links.
+Set menu labels, their matching tags, and `homeCategoryId` in `src/site-config.mjs`. The home page opens the configured category; **All posts** is the last menu item at `/blog/all/`. A menu section includes posts with **any** of its tags. Individual tags also have their own pages. Every post needs English and Vietnamese text; the language switch stays on the same post and uses `?lang=vi` for shareable Vietnamese links.
 
 ## Publish encrypted posts
 

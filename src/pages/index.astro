@@ -2,9 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import { getPosts } from '../lib/posts.mjs';
-const posts = getPosts();
+import { siteConfig } from '../site-config.mjs';
+const homeCategory = siteConfig.nav.find((item) => item.id === siteConfig.homeCategoryId);
+if (!homeCategory) throw new Error(`Unknown home category: ${siteConfig.homeCategoryId}`);
+const posts = getPosts().filter((post) => post.tags.some((tag: string) => homeCategory.tags.includes(tag)));
 ---
-<BaseLayout>
-  <section class="intro"><p class="eyebrow"><span class="lang-en">A small corner of the internet</span><span class="lang-vi">Một góc nhỏ trên internet</span></p><h1><span class="lang-en">Notes from work and life.</span><span class="lang-vi">Ghi chép từ công việc và cuộc sống.</span></h1><p><span class="lang-en">Thoughtful notes about security research, ordinary days, and learning to manage money.</span><span class="lang-vi">Những ghi chép về nghiên cứu an ninh mạng, ngày thường và cách quản lý tiền bạc.</span></p></section>
-  <section><div class="section-heading"><h2><span class="lang-en">Latest notes</span><span class="lang-vi">Bài viết mới</span></h2><span>{posts.length} <span class="lang-en">posts</span><span class="lang-vi">bài viết</span></span></div><PostList posts={posts} /></section>
+<BaseLayout activeNav={siteConfig.homeCategoryId} title={homeCategory.label.en} titleVi={homeCategory.label.vi}>
+  <section class="intro"><p class="eyebrow"><span class="lang-en">{homeCategory.label.en}</span><span class="lang-vi">{homeCategory.label.vi}</span></p><h1><span class="lang-en">Welcome to my journal.</span><span class="lang-vi">Chào mừng đến với trang ghi chép của tôi.</span></h1><p><span class="lang-en">I write about security research, everyday life, and money. Start here to learn why this space exists.</span><span class="lang-vi">Tôi viết về nghiên cứu an ninh mạng, đời sống và tiền bạc. Hãy bắt đầu ở đây để biết vì sao tôi tạo không gian này.</span></p></section>
+  <section><div class="section-heading"><h2><span class="lang-en">{homeCategory.label.en}</span><span class="lang-vi">{homeCategory.label.vi}</span></h2><span>{posts.length} <span class="lang-en">posts</span><span class="lang-vi">bài viết</span></span></div><PostList posts={posts} /></section>
 </BaseLayout>

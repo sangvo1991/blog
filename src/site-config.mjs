@@ -5,6 +5,7 @@ export const siteConfig = {
     vi: 'Ghi chép về nghiên cứu an ninh mạng, cuộc sống và tài chính.',
   },
   author: 'Sang Vo',
+  homeCategoryId: 'me',
   nav: [
     { id: 'me', label: { en: 'About me', vi: 'Về tôi' }, tags: ['me'] },
     { id: 'cybersecurity', label: { en: 'CyberSecurity', vi: 'An ninh mạng' }, tags: ['cyber', 'security'] },

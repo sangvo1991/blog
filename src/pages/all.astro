@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts.mjs';
+const posts = getPosts();
+---
+<BaseLayout activeNav="all" title="All posts" titleVi="Tất cả bài viết">
+  <div class="page-heading"><p class="eyebrow"><span class="lang-en">Browse the journal</span><span class="lang-vi">Khám phá trang ghi chép</span></p><h1><span class="lang-en">All posts</span><span class="lang-vi">Tất cả bài viết</span></h1></div>
+  <PostList posts={posts} />
+</BaseLayout>

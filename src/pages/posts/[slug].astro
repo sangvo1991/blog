@@ -10,7 +10,7 @@ const commentsReady = siteConfig.comments.enabled && siteConfig.comments.repoId 
 ---
 <BaseLayout title={post.en.title} titleVi={post.vi.title} description={post.en.summary} descriptionVi={post.vi.summary}>
   <article class="post-page">
-    <a class="back-link" data-preserve-lang href={baseUrl()}><span aria-hidden="true">←</span> <span class="lang-en">All posts</span><span class="lang-vi">Tất cả bài viết</span></a>
+    <a class="back-link" data-preserve-lang href={baseUrl('all/')}><span aria-hidden="true">←</span> <span class="lang-en">All posts</span><span class="lang-vi">Tất cả bài viết</span></a>
     <header class="post-header">
       <p class="eyebrow"><time datetime={post.date}>{post.date}</time>{post.encryption !== 'none' && <span class="lock-chip">◇ <span class="lang-en">Protected</span><span class="lang-vi">Bảo vệ</span></span>}</p>
       <h1><span class="lang-en">{post.en.title}</span><span class="lang-vi">{post.vi.title}</span></h1>

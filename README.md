@@ -39,7 +39,7 @@ https://www.youtube.com/watch?v=VIDEO_ID
 My notes continue below.
 ```
 
-Videos also work inside an encrypted section after the reader unlocks it. The player uses `youtube-nocookie.com`; watching still connects the reader to YouTube.
+Videos also work inside an encrypted section after the reader unlocks it. The player uses YouTube's standard embed, which can use YouTube cookies. A signed-in YouTube Premium account may be recognized when the browser allows third-party cookies. The **Watch on YouTube** link opens the video directly if the embed does not recognize the account.
 
 Set menu labels, their matching tags, and `homeCategoryId` in `src/site-config.mjs`. The home page opens the configured category; **All posts** is the last menu item at `/blog/all/`. A menu section includes posts with **any** of its tags. Individual tags also have their own pages. Every post needs English and Vietnamese text; the language switch stays on the same post and uses `?lang=vi` for shareable Vietnamese links.
 

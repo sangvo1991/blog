@@ -41,6 +41,6 @@ export function renderMarkdownSource(body) {
 
 export function expandYouTubeEmbeds(html) {
   return html.replace(placeholderPattern, (_, id) =>
-    `<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="YouTube video" loading="lazy" referrerpolicy="origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p class="video-fallback"><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer"><span class="lang-en">Watch on YouTube</span><span class="lang-vi">Xem trên YouTube</span></a></p>`
+    `<div class="video-embed"><iframe src="https://www.youtube.com/embed/${id}" title="YouTube video" loading="lazy" referrerpolicy="origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p class="video-fallback"><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer"><span class="lang-en">Watch on YouTube</span><span class="lang-vi">Xem trên YouTube</span></a></p>`
   );
 }

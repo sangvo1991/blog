@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { getPosts, renderMarkdown } from '../src/lib/posts.mjs';
 import { expandYouTubeEmbeds, renderMarkdownSource } from '../src/lib/youtube.mjs';
 
 const id = 'dQw4w9WgXcQ';
+const examplesDirectory = fileURLToPath(new URL('../examples/', import.meta.url));
 
 test('standalone YouTube URLs become responsive standard YouTube players', () => {
   for (const url of [
@@ -30,8 +32,8 @@ test('the shared Markdown renderer also expands videos after decryption', () => 
   assert.match(html, new RegExp(`www\\.youtube\\.com/embed/${id}`));
 });
 
-test('the public bilingual sample post embeds the requested video', () => {
-  const post = getPosts().find((entry) => entry.slug === 'a-song-break');
+test('the bilingual example post embeds the requested video', () => {
+  const post = getPosts(examplesDirectory).find((entry) => entry.slug === 'a-song-break');
   assert.equal(post.encryption, 'none');
   for (const lang of ['en', 'vi']) {
     assert.match(renderMarkdown(post[lang].body), /www\.youtube\.com\/embed\/8JMMjCyyznI/);

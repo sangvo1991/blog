@@ -1,0 +1,19 @@
+---
+import { renderMarkdown } from '../lib/posts.mjs';
+const { page } = Astro.props;
+const englishHtml = renderMarkdown(page.en.body);
+const vietnameseHtml = renderMarkdown(page.vi.body);
+---
+<article class="post-page about-page">
+  <header class="post-header">
+    <p class="eyebrow"><span class="lang-en">About me</span><span class="lang-vi">Về tôi</span></p>
+    <h1><span class="lang-en">{page.en.title}</span><span class="lang-vi">{page.vi.title}</span></h1>
+    <p class="post-deck"><span class="lang-en">{page.en.summary}</span><span class="lang-vi">{page.vi.summary}</span></p>
+  </header>
+  <div class="post-content prose lang-en" data-post-lang="en" set:html={englishHtml} />
+  <div class="post-content prose lang-vi" data-post-lang="vi" set:html={vietnameseHtml} />
+</article>
+<style>
+  .about-page { padding-top: 64px; }
+  .about-page .post-content { margin-top: 34px; }
+</style>

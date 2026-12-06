@@ -13,13 +13,13 @@ export function baseUrl(pathname = '') {
   return `${base}/${pathname.replace(/^\//, '')}`;
 }
 
-export function getPosts() {
+export function getPosts(directory = contentDir) {
   const grouped = new Map();
-  for (const filename of fs.readdirSync(contentDir).filter((name) => name.endsWith('.md'))) {
+  for (const filename of fs.readdirSync(directory).filter((name) => name.endsWith('.md'))) {
     const match = filename.match(filenamePattern);
     if (!match) throw new Error(`Invalid post filename: ${filename}`);
     const [, slug, lang] = match;
-    const parsed = matter(fs.readFileSync(path.join(contentDir, filename), 'utf8'));
+    const parsed = matter(fs.readFileSync(path.join(directory, filename), 'utf8'));
     const data = parsed.data;
     if (typeof data.title !== 'string' || !data.title.trim()) throw new Error(`${filename}: title is required`);
     if (typeof data.summary !== 'string' || !data.summary.trim()) throw new Error(`${filename}: summary is required`);
@@ -51,6 +51,17 @@ export function getPosts() {
     post.encryption = post.en.encryption;
   }
   return posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+}
+
+export function getArticles() {
+  return getPosts().filter((post) => post.slug !== 'about-me');
+}
+
+export function getAboutPage() {
+  const page = getPosts().find((post) => post.slug === 'about-me');
+  if (!page) throw new Error('Both about-me.en.md and about-me.vi.md are required');
+  if (page.encryption !== 'none') throw new Error('About Me must be public');
+  return page;
 }
 
 export function renderMarkdown(body) {

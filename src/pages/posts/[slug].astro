@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPosts, renderMarkdown, baseUrl } from '../../lib/posts.mjs';
+import { getArticles, renderMarkdown, baseUrl } from '../../lib/posts.mjs';
 import { siteConfig } from '../../site-config.mjs';
 import { firebaseConfig } from '../../firebase-config.mjs';
-export function getStaticPaths() { return getPosts().map((post) => ({ params: { slug: post.slug }, props: { post } })); }
+export function getStaticPaths() { return getArticles().map((post) => ({ params: { slug: post.slug }, props: { post } })); }
 const { post } = Astro.props;
 const englishHtml = renderMarkdown(post.en.body);
 const vietnameseHtml = renderMarkdown(post.vi.body);

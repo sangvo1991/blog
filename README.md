@@ -29,6 +29,8 @@ encryption: none
 Write the Markdown body here.
 ```
 
+The front page reads `posts/about-me.en.md` and `posts/about-me.vi.md`. Edit their titles, summaries, and Markdown bodies to introduce yourself. Keep their dates, tags, and encryption modes matched. They render at `/blog/` and `/blog/category/me/` and do not appear in article lists. The files in `examples/` are sample posts and are not published.
+
 To embed a YouTube video, put its full HTTPS URL in its own paragraph, with a blank line before and after it. Standard `youtube.com/watch`, `youtu.be`, and YouTube Shorts links work. A YouTube link inside a sentence stays a link. For example, replace `VIDEO_ID` with the video's 11-character ID:
 
 ```md
@@ -41,7 +43,7 @@ My notes continue below.
 
 Videos also work inside an encrypted section after the reader unlocks it. The player uses YouTube's standard embed, which can use YouTube cookies. A signed-in YouTube Premium account may be recognized when the browser allows third-party cookies. The **Watch on YouTube** link opens the video directly if the embed does not recognize the account.
 
-Set menu labels, their matching tags, and `homeCategoryId` in `src/site-config.mjs`. The home page opens the configured category; **All posts** lists posts outside the Test section at `/blog/all/`. A menu section includes posts with **any** of its tags. The **Learning** tab lists posts tagged `learning` at `/blog/category/learning/`. Individual visible tags also have their own pages. Posts tagged `test` appear only in the `/blog/category/test/` listing; that Test tab appears only on that page, and the `test` tag has no visible tag link. Every post needs English and Vietnamese text; the language switch stays on the same post and uses `?lang=vi` for shareable Vietnamese links.
+Set menu labels and their matching tags in `src/site-config.mjs`; `homeCategoryId` identifies the About Me tab linked to the front page. **All posts** lists articles outside the Test section at `/blog/all/`. A menu section includes articles with **any** of its tags. The **Learning** tab lists articles tagged `learning` at `/blog/category/learning/`. Individual visible tags also have their own pages. Articles tagged `test` appear only in the `/blog/category/test/` listing; that Test tab appears only on that page, and the `test` tag has no visible tag link. Every article needs English and Vietnamese text; the language switch stays on the same page and uses `?lang=vi` for shareable Vietnamese links.
 
 ## Publish encrypted posts
 
@@ -67,7 +69,7 @@ Public conclusion.
 
 Run `.venv/bin/python scripts/encrypt_posts.py my-note` in a terminal. The script prompts once for that post's secret and writes paired ciphertext files to `posts/`. Do not copy private text into public metadata, images, Git history, or comments. Use a different secret for each post. To update a protected post, edit its private drafts and rerun the script. If you lose the drafts, the only recovery is decrypting the published copy with its secret.
 
-The demo keys are `demo-cyber-2026` for the partly protected cyber post and `demo-life-2026` for the fully protected life post. These are **examples**, not secrets to reuse for private writing. Readers can enter a key on the post or open a link such as `/blog/posts/a-quieter-morning/?secret=demo-life-2026`. The page removes the parameter immediately, but the initial URL can still appear in browser history or server logs; share keys separately for genuinely private content.
+The sample ciphertext files in `examples/` use `demo-cyber-2026` for the partly protected cyber post and `demo-life-2026` for the fully protected life post. These are **examples**, not secrets to reuse for private writing. If you copy an example pair into `posts/`, readers can enter a key on the post or open a link such as `/blog/posts/a-quieter-morning/?secret=demo-life-2026`. The page removes the parameter immediately, but the initial URL can still appear in browser history or server logs; share keys separately for genuinely private content.
 
 ## Comments and deployment
 

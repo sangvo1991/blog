@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostList from '../../components/PostList.astro';
-import { getPosts } from '../../lib/posts.mjs';
-export function getStaticPaths() { const posts = getPosts(); return [...new Set(posts.flatMap((post) => post.tags))].filter((tag) => tag !== 'test').map((tag) => ({ params: { tag }, props: { tag } })); }
+import { getArticles } from '../../lib/posts.mjs';
+export function getStaticPaths() { const posts = getArticles(); return [...new Set(posts.flatMap((post) => post.tags))].filter((tag) => tag !== 'test').map((tag) => ({ params: { tag }, props: { tag } })); }
 const { tag } = Astro.props;
-const posts = getPosts().filter((post) => post.tags.includes(tag));
+const posts = getArticles().filter((post) => post.tags.includes(tag));
 ---
 <BaseLayout title={`#${tag}`}>
   <div class="page-heading"><p class="eyebrow"><span class="lang-en">Tag</span><span class="lang-vi">Nhãn</span></p><h1>#{tag}</h1></div>

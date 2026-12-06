@@ -2,19 +2,13 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPosts, renderMarkdown, baseUrl } from '../../lib/posts.mjs';
 import { siteConfig } from '../../site-config.mjs';
+import { firebaseConfig } from '../../firebase-config.mjs';
 export function getStaticPaths() { return getPosts().map((post) => ({ params: { slug: post.slug }, props: { post } })); }
 const { post } = Astro.props;
 const englishHtml = renderMarkdown(post.en.body);
 const vietnameseHtml = renderMarkdown(post.vi.body);
 const commentsReady = siteConfig.comments.enabled && siteConfig.comments.repoId && siteConfig.comments.categoryId;
-const firebaseConfig = (() => {
-  try {
-    const config = JSON.parse(import.meta.env.PUBLIC_FIREBASE_CONFIG || 'null');
-    return ['apiKey', 'authDomain', 'projectId', 'appId'].every((key) => typeof config?.[key] === 'string' && config[key]) ? config : null;
-  } catch {
-    return null;
-  }
-})();
+const reactionsReady = Boolean(firebaseConfig.apiKey && firebaseConfig.authDomain && firebaseConfig.projectId && firebaseConfig.appId);
 ---
 <BaseLayout title={post.en.title} titleVi={post.vi.title} description={post.en.summary} descriptionVi={post.vi.summary}>
   <article class="post-page">
@@ -39,7 +33,7 @@ const firebaseConfig = (() => {
     <div class="post-content prose lang-en" data-post-lang="en" set:html={englishHtml} />
     <div class="post-content prose lang-vi" data-post-lang="vi" set:html={vietnameseHtml} />
   </article>
-  {firebaseConfig && <section class="reactions" data-post-slug={post.slug} data-firebase-config={JSON.stringify(firebaseConfig)} aria-labelledby="reaction-heading">
+  {reactionsReady && <section class="reactions" data-post-slug={post.slug} data-firebase-config={JSON.stringify(firebaseConfig)} aria-labelledby="reaction-heading">
     <h2 id="reaction-heading"><span class="lang-en">Your reaction</span><span class="lang-vi">Cảm nhận của bạn</span></h2>
     <div class="reaction-options" role="group" aria-labelledby="reaction-heading">
       <button type="button" data-reaction="like" aria-pressed="false"><span aria-hidden="true">👍</span> <span class="lang-en">Like</span><span class="lang-vi">Thích</span> <span class="reaction-count" data-count="like">…</span></button>
@@ -50,9 +44,9 @@ const firebaseConfig = (() => {
   </section>}
   <section class="comments" aria-label="Comments">
     <h2><span class="lang-en">Conversation</span><span class="lang-vi">Bình luận</span></h2>
-    {commentsReady ? <div id="giscus-container" data-repo={siteConfig.comments.repo} data-repo-id={siteConfig.comments.repoId} data-category={siteConfig.comments.category} data-category-id={siteConfig.comments.categoryId} data-guest-reactions={Boolean(firebaseConfig)}></div> : <p class="comments-note"><span class="lang-en">Comments will open after GitHub Discussions is connected.</span><span class="lang-vi">Bình luận sẽ mở sau khi kết nối GitHub Discussions.</span></p>}
+    {commentsReady ? <div id="giscus-container" data-repo={siteConfig.comments.repo} data-repo-id={siteConfig.comments.repoId} data-category={siteConfig.comments.category} data-category-id={siteConfig.comments.categoryId} data-guest-reactions={reactionsReady}></div> : <p class="comments-note"><span class="lang-en">Comments will open after GitHub Discussions is connected.</span><span class="lang-vi">Bình luận sẽ mở sau khi kết nối GitHub Discussions.</span></p>}
   </section>
   {post.encryption !== 'none' && <script>import '../../scripts/unlock.js';</script>}
-  {firebaseConfig && <script>import '../../scripts/reactions.js';</script>}
+  {reactionsReady && <script>import '../../scripts/reactions.js';</script>}
   {commentsReady && <script>import '../../scripts/comments.js';</script>}
 </BaseLayout>

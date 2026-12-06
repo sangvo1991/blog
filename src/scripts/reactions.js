@@ -6,8 +6,6 @@ const reactions = document.querySelector('.reactions');
 
 if (reactions) {
   const buttons = [...reactions.querySelectorAll('button[data-reaction]')];
-  const noteEn = reactions.querySelector('.reaction-note .lang-en');
-  const noteVi = reactions.querySelector('.reaction-note .lang-vi');
   const choices = buttons.map((button) => button.dataset.reaction);
   const app = initializeApp(JSON.parse(reactions.dataset.firebaseConfig));
   const auth = getAuth(app);
@@ -39,7 +37,7 @@ if (reactions) {
   let counts = null;
   let authPromise = null;
   let saving = false;
-  let error = null;
+  let failed = false;
   let revision = 0;
 
   function render() {
@@ -47,13 +45,6 @@ if (reactions) {
       button.setAttribute('aria-pressed', String(button.dataset.reaction === selected));
       button.querySelector('.reaction-count').textContent = counts ? String(counts[button.dataset.reaction]) : '…';
     }
-    const message = error === 'save' ? ['Could not save your reaction. Tap a reaction to retry.', 'Không thể lưu cảm nhận. Chạm vào một lựa chọn để thử lại.']
-      : error === 'load' ? ['Reactions are temporarily unavailable. Tap a reaction to retry.', 'Cảm nhận hiện chưa khả dụng. Chạm vào một lựa chọn để thử lại.']
-      : requested !== null ? ['Saving your reaction…', 'Đang lưu cảm nhận…']
-      : selected ? ['Your reaction is counted. You can change it.', 'Đã ghi nhận cảm nhận của bạn. Bạn có thể đổi lựa chọn.']
-      : ['Choose one reaction for this post.', 'Chọn một cảm nhận cho bài viết này.'];
-    noteEn.textContent = message[0];
-    noteVi.textContent = message[1];
   }
 
   async function fetchCounts() {
@@ -123,7 +114,7 @@ if (reactions) {
       selected = confirmed;
       requested = null;
       writeCache(confirmed);
-      error = 'save';
+      failed = true;
       void refreshCounts();
     } finally {
       saving = false;
@@ -135,11 +126,11 @@ if (reactions) {
   for (const button of buttons) {
     button.addEventListener('click', () => {
       const choice = button.dataset.reaction;
-      if (selected === choice && !error) return;
+      if (selected === choice && !failed) return;
       adjustCounts(selected, choice);
       selected = choice;
       requested = choice;
-      error = null;
+      failed = false;
       revision += 1;
       writeCache(choice, true);
       render();
@@ -152,10 +143,7 @@ if (reactions) {
   void authenticate().then(() => {
     if (requested !== null) void save();
   }).catch(() => {
-    if (!saving && !error) {
-      error = 'load';
-      render();
-    }
+    if (!saving) failed = true;
   });
   if (requested !== null) void save();
 }

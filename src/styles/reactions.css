@@ -39,18 +39,7 @@
   outline-offset: 2px;
 }
 
-.reaction-options button:disabled {
-  opacity: .6;
-  cursor: not-allowed;
-}
-
 .reaction-count {
   margin-left: 3px;
   font-variant-numeric: tabular-nums;
-}
-
-.reaction-note {
-  margin: 12px 0 0;
-  color: #64796a;
-  font-size: 13px;
 }

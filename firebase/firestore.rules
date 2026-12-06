@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /posts/{postId}/reactions/{userId} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['choice'])
+        && request.resource.data.keys().hasAll(['choice'])
+        && request.resource.data.choice in ['like', 'love', 'insightful'];
+      allow delete: if false;
+    }
+  }
+}

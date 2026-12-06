@@ -6,6 +6,4 @@ private-drafts/
 __pycache__/
 *.pyc
 .DS_Store
-reactions-api/wrangler.toml
-reactions-api/.dev.vars
-.wrangler/
+.env.local

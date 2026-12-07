@@ -3,16 +3,16 @@ import test from 'node:test';
 import { getCategoryFilters } from '../src/lib/category-filters.mjs';
 import { siteConfig } from '../src/site-config.mjs';
 
-test('CyberSecurity offers familiar filters and discovers new topic tags', () => {
+test('category filters contain only tags used by its posts', () => {
   const category = siteConfig.nav.find((item) => item.id === 'cybersecurity');
   const posts = [
     { tags: ['cyber', 'defense', 'incident-response'] },
     { tags: ['security', 'attack', 'learning'] },
   ];
   const filters = getCategoryFilters(category, posts);
-  assert.deepEqual(filters.map((filter) => filter.tag), ['defense', 'attack', 'pentest', 'devsecops', 'incident-response']);
-  assert.equal(filters[0].label.vi, 'Phòng thủ');
-  assert.equal(filters.at(-1).label.en, 'Incident Response');
+  assert.deepEqual(filters.map((filter) => filter.tag), ['attack', 'defense', 'incident-response', 'learning']);
+  assert.equal(filters[2].label.en, 'Incident Response');
+  assert.deepEqual(getCategoryFilters(category, []), []);
 });
 
 test('other categories derive filters from their posts', () => {

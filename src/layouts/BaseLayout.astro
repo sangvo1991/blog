@@ -39,7 +39,7 @@ const pageDescriptionVi = descriptionVi || siteConfig.description.vi;
     <div class="site-shell">
       <header class="site-header">
         <div class="header-top">
-          <a class="site-logo" data-preserve-lang href={baseUrl()}><span class="leaf" aria-hidden="true">✦</span><span class="lang-en">{siteConfig.title.en}</span><span class="lang-vi">{siteConfig.title.vi}</span></a>
+          <a class="site-logo" data-preserve-lang href={baseUrl()}><img class="site-icon" src={baseUrl('hacker.png')} width="32" height="32" alt="" aria-hidden="true" /><span class="lang-en">{siteConfig.title.en}</span><span class="lang-vi">{siteConfig.title.vi}</span></a>
           <div class="language-switch" role="group" aria-label="Language / Ngôn ngữ">
             <button type="button" data-set-lang="en" aria-label="English" title="English" aria-pressed="true">
               <svg viewBox="0 0 24 16" aria-hidden="true" focusable="false">
@@ -71,7 +71,13 @@ const pageDescriptionVi = descriptionVi || siteConfig.description.vi;
   </body>
 </html>
 <style>
+  .site-logo { display: inline-flex; align-items: center; gap: 9px; }
+  .site-icon { display: block; width: 32px; height: 32px; }
   .language-switch button { display: grid; place-items: center; padding: 6px 9px; }
   .language-switch svg { display: block; width: 24px; height: 16px; border-radius: 2px; box-shadow: 0 0 0 1px #22362b24; }
   .main-nav a[aria-current='page'] { background: #d9ead6; color: #285533; font-weight: 700; }
+  @media (max-width: 650px) {
+    .site-logo { gap: 5px; }
+    .site-icon { width: 27px; height: 27px; }
+  }
 </style>

@@ -1,0 +1,35 @@
+const emoji = {
+  smile: '😄',
+  grinning: '😀',
+  joy: '😂',
+  laughing: '😆',
+  wink: '😉',
+  blush: '😊',
+  thinking: '🤔',
+  cry: '😢',
+  sob: '😭',
+  heart: '❤️',
+  broken_heart: '💔',
+  thumbsup: '👍',
+  thumbs_up: '👍',
+  '+1': '👍',
+  thumbsdown: '👎',
+  thumbs_down: '👎',
+  clap: '👏',
+  wave: '👋',
+  pray: '🙏',
+  fire: '🔥',
+  rocket: '🚀',
+  tada: '🎉',
+  sparkles: '✨',
+  star: '⭐',
+  eyes: '👀',
+  check: '✅',
+  x: '❌',
+  warning: '⚠️',
+  100: '💯',
+};
+
+export function replaceEmojiShortcodes(text) {
+  return text.replace(/:([a-z0-9_+-]+):/gi, (source, name) => emoji[name.toLowerCase()] || source);
+}

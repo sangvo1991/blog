@@ -1,4 +1,5 @@
 import { marked } from 'marked';
+import { replaceEmojiShortcodes } from './emoji.mjs';
 
 const videoIdPattern = /^[A-Za-z0-9_-]{11}$/;
 const placeholderPattern = /<p>\[\[youtube:([A-Za-z0-9_-]{11})\]\]<\/p>/g;
@@ -36,6 +37,9 @@ export function renderMarkdownSource(body) {
     token.text = `[[youtube:${id}]]`;
     token.tokens = [{ type: 'text', raw: token.text, text: token.text }];
   }
+  marked.walkTokens(tokens, (token) => {
+    if (token.type === 'text') token.text = replaceEmojiShortcodes(token.text);
+  });
   return String(marked.parser(tokens, { gfm: true }));
 }
 

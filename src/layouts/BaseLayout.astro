@@ -27,8 +27,22 @@ const pageDescriptionVi = descriptionVi || siteConfig.description.vi;
           url.searchParams.delete('secret');
           history.replaceState(null, '', url.pathname + url.search + url.hash);
         }
-        document.documentElement.dataset.lang = url.searchParams.get('lang') === 'vi' ? 'vi' : 'en';
-        document.documentElement.lang = document.documentElement.dataset.lang;
+        const urlLang = url.searchParams.get('lang');
+        let savedLang;
+        let cachedCountry;
+        try {
+          savedLang = localStorage.getItem('blog:language');
+          cachedCountry = JSON.parse(localStorage.getItem('blog:country') || 'null');
+        } catch {
+          // Storage may be unavailable in private browsing or restrictive browsers.
+        }
+        const hasUrlLang = urlLang === 'en' || urlLang === 'vi';
+        const hasSavedLang = savedLang === 'en' || savedLang === 'vi';
+        const hasCachedCountry = cachedCountry && /^[A-Z]{2}$/.test(cachedCountry.country) && cachedCountry.expiresAt > Date.now();
+        const lang = hasUrlLang ? urlLang : hasSavedLang ? savedLang : hasCachedCountry && cachedCountry.country === 'VN' ? 'vi' : 'en';
+        document.documentElement.dataset.langSource = hasUrlLang ? 'url' : hasSavedLang ? 'manual' : hasCachedCountry ? 'geo' : 'fallback';
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang;
       })();
     </script>
     <meta name="description" content={pageDescription} />

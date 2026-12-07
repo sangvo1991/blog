@@ -1,28 +1,29 @@
 ---
-title: Xin chào, mình là Sang
+title: Xin chào, mình là n0b0dy
 date: 2026-12-06
-summary: Một chút về mình và những điều mình ghi lại ở đây.
+summary: Blog của Sang/ n0b0dy
 tags: [me]
 encryption: none
 ---
 
-Chào mừng bạn đến với trang ghi chép của mình. Đây là nơi mình lưu lại những điều đang học, những câu hỏi muốn tìm hiểu thêm và những trải nghiệm đáng nhớ.
+# Tại sao lại là blog
+
+Câu chuyện một ngày đẹp trời tối thứ 5, mình đi ra **Mundo Lingo**, gặp được anh [Don](https://google.com) . Ảnh là một Head Engineer của một công ty lớn ở Đức(Germany). Ảnh khuyên mình là nên lập blog để quảng bá chính bản thân mình. Vì thế nên mình lập ra blog này để chia sẻ những kiến thức của mình. Hi vọng sẽ có một công việc tốt.
 
 ## Một chút về mình
 
-Mình thích biến những điều quan sát được thành ghi chép dễ đọc lại. Viết giúp mình sắp xếp suy nghĩ, nhìn rõ điều đã biết và nhận ra điều còn cần học.
+Một người khó tính. Một người OCD. Một người ADHD. Nói chung có cái gì mà khó tính, khó chịu, đầu óc khủng hoảng, overthinking cái gì là mình có cái đó. Nhưng mình không hề là người khó gần. Nhưng mà trình độ mình thì gọi là trung bình thôi. Nên hi vọng sẽ lên trình trong tương lai.
+
+- Một Application Security Engineer.
+- Một người bình thường.
 
 ## Mình viết về điều gì?
 
-- **An ninh mạng:** những câu hỏi thực tế, thử nghiệm và bài học từ quá trình tìm hiểu.
-- **Đời sống:** thói quen nhỏ, trải nghiệm thường ngày và những điều đáng để nhìn lại.
-- **Tài chính:** cách tổ chức và suy nghĩ về các quyết định tiền bạc trong cuộc sống.
-- **Học tập:** kiến thức mới và cách mình áp dụng chúng.
+- **Security:** Công việc chính của mình. Đã làm nhiều role của Security bao gồm blue team, application security, pentester. Mỗi thứ một chút.
+- **Tài chính:** Các kiến thức cơ bản về tài chính mà mình học được. Mình không phải là dân tài chính. Nên kiến thức cũng không phải là chuẩn chỉnh.
+- **Học tập:** Quá trình học của mình .
+- **Đời sống:** Nhân sinh quan. Các góc nhìn về cuộc sống.
 
 ## Vì sao mình có trang này?
 
-Mình muốn có một nơi để ghi lại hành trình học hỏi thay vì chỉ giữ mọi thứ trong đầu. Các bài viết có thể thay đổi khi mình hiểu vấn đề rõ hơn.
-
-## Bắt đầu từ đâu?
-
-Bạn có thể chọn một chủ đề ở thanh menu hoặc xem tất cả bài viết. Mỗi bài đều có bản tiếng Việt và tiếng Anh; hãy dùng nút lá cờ ở góc trên để đổi ngôn ngữ.
+Mình muốn có một nơi để ghi lại hành trình học hỏi thay vì chỉ giữ mọi thứ trong đầu. Cũng là một cách để mình tự quảng bá cá nhân.

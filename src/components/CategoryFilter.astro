@@ -1,0 +1,22 @@
+---
+import PostList from './PostList.astro';
+type Post = { slug: string; date: string; tags: string[]; encryption: string; en: { title: string; summary: string }; vi: { title: string; summary: string } };
+type Filter = { tag: string; label: { en: string; vi: string } };
+const { posts, filters } = Astro.props as { posts: Post[]; filters: Filter[] };
+---
+{filters.length ? <div class="category-filter" data-category-filter>
+  <div class="category-filter-options" role="group" aria-label="Filter posts by topic / Lọc bài viết theo chủ đề">
+    <button type="button" data-filter="" aria-pressed="true"><span class="lang-en">All</span><span class="lang-vi">Tất cả</span></button>
+    {filters.map((filter) => <button type="button" data-filter={filter.tag} aria-pressed="false"><span class="lang-en">{filter.label.en}</span><span class="lang-vi">{filter.label.vi}</span></button>)}
+  </div>
+  <PostList posts={posts} showEmpty={false} />
+  <p class="category-filter-empty" hidden={posts.length > 0}><span class="lang-en">No posts here yet.</span><span class="lang-vi">Chưa có bài viết nào.</span></p>
+</div> : <PostList posts={posts} />}
+<script>import '../scripts/category-filter.js';</script>
+<style>
+  .category-filter-options { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+  .category-filter-options button { padding: 8px 13px; border: 1px solid #c8dac5; border-radius: 100px; background: #f8fcf7; color: #406348; cursor: pointer; }
+  .category-filter-options button[aria-pressed='true'] { border-color: #4d7a53; background: #d9ead6; color: #285533; font-weight: 700; }
+  .category-filter-options button:focus-visible { outline: 2px solid #285533; outline-offset: 2px; }
+  .category-filter-empty { color: #647568; font-size: 14px; }
+</style>

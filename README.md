@@ -47,6 +47,8 @@ Videos also work inside an encrypted section after the reader unlocks it. The pl
 
 Set menu labels and their matching tags in `src/site-config.mjs`; `homeCategoryId` identifies the About Me tab linked to the front page. **All posts** lists articles outside the Test section at `/blog/all/`. A menu section includes articles with **any** of its tags. The **Learning** tab lists articles tagged `learning` at `/blog/category/learning/`. Individual visible tags also have their own pages. Articles tagged `test` appear only in the `/blog/category/test/` listing; that Test tab appears only on that page, and the `test` tag has no visible tag link. Every article needs English and Vietnamese text; the language switch stays on the same page and uses `?lang=vi` for shareable Vietnamese links.
 
+Category pages can filter by a second tag without leaving the page. For example, use `tags: [cyber, defense]` in both language files to put a post in **CyberSecurity** and its **Defense** filter. CyberSecurity also shows **Attack**, **Pentest**, and **DevSecOps** filters. Other topic tags on posts appear as additional filters automatically. A selected filter is shareable with a URL such as `/blog/category/cybersecurity/?tag=defense`; **All** clears it.
+
 ## Publish encrypted posts
 
 Keep readable protected drafts in `private-drafts/`, which is Git ignored. Back them up somewhere private: the repository contains only the encrypted copy. Install the Python dependencies once:

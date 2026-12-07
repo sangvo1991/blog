@@ -1,17 +1,19 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AboutPage from '../../components/AboutPage.astro';
-import PostList from '../../components/PostList.astro';
+import CategoryFilter from '../../components/CategoryFilter.astro';
 import { getAboutPage, getArticles } from '../../lib/posts.mjs';
+import { getCategoryFilters } from '../../lib/category-filters.mjs';
 import { siteConfig } from '../../site-config.mjs';
 export function getStaticPaths() { return siteConfig.nav.map((item) => ({ params: { id: item.id }, props: { item } })); }
 const { item } = Astro.props;
 const about = item.id === 'me' ? getAboutPage() : null;
 const posts = getArticles().filter((post) => (item.id === 'test' || !post.tags.includes('test')) && post.tags.some((tag: string) => item.tags.includes(tag)));
+const filters = getCategoryFilters(item, posts);
 ---
 <BaseLayout title={item.label.en} titleVi={item.label.vi} activeNav={item.id}>
   {about ? <AboutPage page={about} /> : <>
     <div class="page-heading"><p class="eyebrow"><span class="lang-en">Category</span><span class="lang-vi">Chủ đề</span></p><h1><span class="lang-en">{item.label.en}</span><span class="lang-vi">{item.label.vi}</span></h1></div>
-    <PostList posts={posts} />
+    <CategoryFilter posts={posts} filters={filters} />
   </>}
 </BaseLayout>

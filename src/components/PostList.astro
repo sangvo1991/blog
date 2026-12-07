@@ -1,15 +1,15 @@
 ---
 import { baseUrl } from '../lib/posts.mjs';
 type Post = { slug: string; date: string; tags: string[]; encryption: string; en: { title: string; summary: string }; vi: { title: string; summary: string } };
-const { posts } = Astro.props as { posts: Post[] };
+const { posts, showEmpty = true } = Astro.props as { posts: Post[]; showEmpty?: boolean };
 ---
 <div class="post-list">
   {posts.length ? posts.map((post) => (
-    <article class="post-card">
+    <article class="post-card" data-post-tags={JSON.stringify(post.tags)}>
       <p class="post-meta"><time datetime={post.date}>{post.date}</time>{post.encryption !== 'none' && <span class="lock-chip">◇ <span class="lang-en">Protected</span><span class="lang-vi">Bảo vệ</span></span>}</p>
       <h2><a data-preserve-lang href={baseUrl(`posts/${post.slug}/`)}><span class="lang-en">{post.en.title}</span><span class="lang-vi">{post.vi.title}</span></a></h2>
       <p class="post-summary"><span class="lang-en">{post.en.summary}</span><span class="lang-vi">{post.vi.summary}</span></p>
       <div class="tags">{post.tags.filter((tag) => tag !== 'test').map((tag) => <a data-preserve-lang href={baseUrl(`tag/${tag}/`)}>#{tag}</a>)}</div>
     </article>
-  )) : <p><span class="lang-en">No posts here yet.</span><span class="lang-vi">Chưa có bài viết nào.</span></p>}
+  )) : showEmpty && <p><span class="lang-en">No posts here yet.</span><span class="lang-vi">Chưa có bài viết nào.</span></p>}
 </div>

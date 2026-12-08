@@ -7,9 +7,13 @@ A bilingual, Markdown-based blog for GitHub Pages at `https://sangvo1991.github.
 Requires Node.js 22+ and Python 3.12+.
 
 ```sh
+git clone --recurse-submodules git@github.com:sangvo1991/blog.git
+cd blog
 npm ci
 npm run dev
 ```
+
+For an existing clone, run `git submodule update --init` before building. The Markdown content lives in the separate `blog-posts` repository, mounted at `posts/`.
 
 Run `npm run check`, `npm test`, and `npm run build` before publishing. The GitHub Actions workflow builds the site whenever `main` changes.
 
@@ -78,7 +82,8 @@ The sample ciphertext files in `examples/` use `demo-cyber-2026` for the partly 
 ## Comments and deployment
 
 1. GitHub Discussions, the **General** category, and the [Giscus GitHub app](https://github.com/apps/giscus) are configured. Post comments use the URL path, so both languages share one discussion. Readers sign in with GitHub to comment.
-2. GitHub Pages is already set to **GitHub Actions**. Push `main`; the workflow publishes `dist/` to GitHub Pages.
+2. Commit and push post changes in `posts/` first. Then commit the updated `posts` submodule pointer in this repository and push `main`. The blog deploys the exact posts commit recorded by that pointer; pushing posts alone does not trigger a blog deployment.
+3. GitHub Pages is already set to **GitHub Actions**. Pushing this repository's `main` runs the workflow, including the posts submodule checkout, and publishes `dist/` to GitHub Pages.
 
 Shared guest reactions use Firebase Anonymous Authentication and Firestore; see [the setup guide](firebase/README.md). Until Firebase is configured, the site keeps Giscus reactions, which require GitHub sign-in. Once configured, a reader can choose one reaction per post and see counts shared across readers. Firebase keeps the guest ID in browser storage. Clearing site data can create a new ID, so this prevents casual repeat clicks without trying to stop deliberate abuse. Comments still require GitHub sign-in.
 

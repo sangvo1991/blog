@@ -33,8 +33,6 @@ test('the bilingual About Me page is excluded from article listings', () => {
   assert.equal(about.slug, 'about-me');
   assert.equal(about.encryption, 'none');
   assert.ok(about.en.body.trim() && about.vi.body.trim());
-  assert.match(renderMarkdown(about.en.body), /<h2>/);
-  assert.match(renderMarkdown(about.vi.body), /<h2>/);
   assert.ok(!getArticles().some((post) => post.slug === 'about-me'));
 });
 

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { webcrypto } from 'node:crypto';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { getAboutPage, getArticles, getPosts, renderMarkdown } from '../src/lib/posts.mjs';
@@ -34,6 +36,22 @@ test('the bilingual About Me page is excluded from article listings', () => {
   assert.equal(about.encryption, 'none');
   assert.ok(about.en.body.trim() && about.vi.body.trim());
   assert.ok(!getArticles().some((post) => post.slug === 'about-me'));
+});
+
+test('nested post pairs load while draft Markdown stays unpublished', (t) => {
+  const directory = mkdtempSync(path.join(tmpdir(), 'blog-posts-'));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const nested = path.join(directory, 'learning');
+  mkdirSync(nested);
+  const source = '---\ntitle: Note\ndate: 2026-12-08\nsummary: A note.\ntags: [learning]\nencryption: none\n---\n\nContent.\n';
+  for (const lang of ['en', 'vi']) writeFileSync(path.join(nested, `note.${lang}.md`), source);
+  writeFileSync(path.join(nested, 'draft_secret.md'), 'Unpublished draft');
+  assert.deepEqual(getPosts(directory).map((post) => post.slug), ['note']);
+
+  const duplicate = path.join(directory, 'other');
+  mkdirSync(duplicate);
+  writeFileSync(path.join(duplicate, 'note.en.md'), source);
+  assert.throws(() => getPosts(directory), /same slug must be in one directory/);
 });
 
 test('example ciphertext unlocks in both languages with Web Crypto', async () => {

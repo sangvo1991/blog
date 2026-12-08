@@ -8,6 +8,14 @@ const contentDir = path.resolve(process.cwd(), 'posts');
 const filenamePattern = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.(en|vi)\.md$/;
 const encryptedPattern = /<p>\[\[encrypted:([A-Za-z0-9_-]+)\]\]<\/p>/g;
 
+function* postFiles(directory) {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const entryPath = path.join(directory, entry.name);
+    if (entry.isDirectory() && entry.name !== '.git') yield* postFiles(entryPath);
+    else if (entry.isFile() && entry.name.endsWith('.md') && !entry.name.startsWith('draft_')) yield entryPath;
+  }
+}
+
 export function baseUrl(pathname = '') {
   const base = import.meta.env?.BASE_URL?.replace(/\/$/, '') || '/blog';
   return `${base}/${pathname.replace(/^\//, '')}`;
@@ -15,11 +23,19 @@ export function baseUrl(pathname = '') {
 
 export function getPosts(directory = contentDir) {
   const grouped = new Map();
-  for (const filename of fs.readdirSync(directory).filter((name) => name.endsWith('.md'))) {
+  const sourceDirectories = new Map();
+  for (const filePath of postFiles(directory)) {
+    const relativePath = path.relative(directory, filePath);
+    const filename = path.basename(filePath);
     const match = filename.match(filenamePattern);
-    if (!match) throw new Error(`Invalid post filename: ${filename}`);
+    if (!match) throw new Error(`Invalid post filename: ${relativePath}`);
     const [, slug, lang] = match;
-    const parsed = matter(fs.readFileSync(path.join(directory, filename), 'utf8'));
+    const sourceDirectory = path.dirname(relativePath);
+    if (sourceDirectories.has(slug) && sourceDirectories.get(slug) !== sourceDirectory) {
+      throw new Error(`${slug}: files with the same slug must be in one directory`);
+    }
+    sourceDirectories.set(slug, sourceDirectory);
+    const parsed = matter(fs.readFileSync(filePath, 'utf8'));
     const data = parsed.data;
     if (typeof data.title !== 'string' || !data.title.trim()) throw new Error(`${filename}: title is required`);
     if (typeof data.summary !== 'string' || !data.summary.trim()) throw new Error(`${filename}: summary is required`);
@@ -36,6 +52,7 @@ export function getPosts(directory = contentDir) {
     }
     if (data.encryption === 'partial' && !markers.length) throw new Error(`${filename}: partial encryption needs a payload`);
     const pair = grouped.get(slug) || { slug };
+    if (pair[lang]) throw new Error(`${slug}: duplicate ${lang} file`);
     pair[lang] = { title: data.title, summary: data.summary, date, tags: data.tags, encryption: data.encryption, body: parsed.content };
     grouped.set(slug, pair);
   }

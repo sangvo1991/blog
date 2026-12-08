@@ -19,7 +19,7 @@ Run `npm run check`, `npm test`, and `npm run build` before publishing. The GitH
 
 ## Write posts
 
-Create two files in `posts/`, for example `my-note.en.md` and `my-note.vi.md`. Both need the same date, tags, and encryption mode. The filename is the URL slug.
+Create two files together in `posts/` or one of its subfolders, for example `my-note.en.md` and `my-note.vi.md`. Both need the same date, tags, and encryption mode. The filename is the URL slug, so each slug must be unique across folders. Files named `draft_*.md` are ignored by Git and the site.
 
 ```md
 ---
@@ -35,7 +35,7 @@ Write the Markdown body here.
 
 You can type emoji directly, such as `😊`, or use common shortcodes such as `:smile:`, `:heart:`, `:thumbs_up:`, `:fire:`, and `:tada:`. Shortcodes in code blocks stay as text; unknown names are left unchanged.
 
-The front page reads `posts/about-me.en.md` and `posts/about-me.vi.md`. Edit their titles, summaries, and Markdown bodies to introduce yourself. Keep their dates, tags, and encryption modes matched. They render at `/blog/` and `/blog/category/me/` and do not appear in article lists. The files in `examples/` are sample posts and are not published.
+The front page reads `posts/about-me/about-me.en.md` and `posts/about-me/about-me.vi.md`. Edit their titles, summaries, and Markdown bodies to introduce yourself. Keep their dates, tags, and encryption modes matched. They render at `/blog/` and `/blog/category/me/` and do not appear in article lists. The files in `examples/` are sample posts and are not published.
 
 To embed a YouTube video, put its full HTTPS URL in its own paragraph, with a blank line before and after it. Standard `youtube.com/watch`, `youtu.be`, and YouTube Shorts links work. A YouTube link inside a sentence stays a link. For example, replace `VIDEO_ID` with the video's 11-character ID:
 
